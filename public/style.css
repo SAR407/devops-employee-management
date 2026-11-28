@@ -1,0 +1,291 @@
+
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: #1e3a5f;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+    font-size: 32px;
+}
+
+header p {
+    font-size: 17px;
+}
+
+/* Main Container */
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+/* Sections */
+.form-section,
+.table-section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+h2 {
+    margin-bottom: 22px;
+    color: #1e3a5f;
+    font-size: 25px;
+}
+
+/* Add Employee Form */
+#employeeForm {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+input {
+    flex: 1;
+    min-width: 150px;
+    padding: 13px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+/* Buttons */
+button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Employee Table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th,
+td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #eef2f7;
+    color: #1e3a5f;
+    font-size: 16px;
+}
+
+td {
+    font-size: 16px;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Action Buttons */
+.edit-btn {
+    background: #16a34a;
+    margin-right: 5px;
+}
+
+.edit-btn:hover {
+    background: #15803d;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+/* Empty Employee Message */
+.empty-message {
+    display: none;
+    text-align: center;
+    color: #777;
+    padding: 25px;
+}
+
+/* Edit Modal Background */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Modal Box */
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    animation: modalAppear 0.2s ease;
+}
+
+/* Modal Animation */
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Modal Header */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    margin-bottom: 0;
+}
+
+.close-btn {
+    background: transparent;
+    color: #555;
+    font-size: 30px;
+    padding: 0 5px;
+}
+
+.close-btn:hover {
+    background: transparent;
+    color: #dc2626;
+}
+
+/* Edit Form */
+#editEmployeeForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#editEmployeeForm label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+#editEmployeeForm input {
+    width: 100%;
+    flex: none;
+}
+
+/* Modal Action Buttons */
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.save-btn {
+    background: #2563eb;
+    flex: 1;
+}
+
+.save-btn:hover {
+    background: #1d4ed8;
+}
+
+.cancel-btn {
+    background: #6b7280;
+    flex: 1;
+}
+
+.cancel-btn:hover {
+    background: #4b5563;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    main {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .form-section,
+    .table-section {
+        padding: 20px;
+    }
+
+    #employeeForm {
+        flex-direction: column;
+    }
+
+    #employeeForm input,
+    #employeeForm button {
+        width: 100%;
+    }
+
+    .modal-content {
+        padding: 22px;
+    }
+}
