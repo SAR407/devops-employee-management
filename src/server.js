@@ -145,8 +145,16 @@ app.delete('/api/employees/:id', (req, res) => {
 });
 
 // Start server
-const PORT = process.env.PORT || 3000;
+//const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+// Start server only when this file is run directly
+if (require.main === module) {
+    const PORT = process.env.PORT || 3000;
+
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+}
+
+// Export the app so automated tests can use it
+module.exports = app;
