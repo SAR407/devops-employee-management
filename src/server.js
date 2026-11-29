@@ -1,9 +1,64 @@
 
 
 const express = require('express');
+const logger = require('./utils/logger');
 const db = require('../database/db');
 
 const app = express();
+
+
+
+// Request logging middleware
+// app.use((req, res, next) => {
+//     const startTime = Date.now();
+
+   
+// res.on('finish', () => {
+//     const logData = {
+//         method: req.method,
+//         url: req.originalUrl,
+//         statusCode: res.statusCode,
+//         duration: `${Date.now() - startTime}ms`
+//     };
+
+//     if (res.statusCode >= 500) {
+//         logger.error('HTTP Request Failed', logData);
+//     } else if (res.statusCode >= 400) {
+//         logger.warn('HTTP Request Warning', logData);
+//     } else {
+//         logger.info('HTTP Request Successful', logData);
+//     }
+// });
+
+
+//     next();
+// });
+
+
+app.use((req, res, next) => {
+    
+    const startTime = Date.now();
+
+    res.on('finish', () => {
+        const logData = {
+            method: req.method,
+            url: req.originalUrl,
+            statusCode: res.statusCode,
+            duration: Date.now() - startTime
+        };
+
+        if (res.statusCode >= 500) {
+            logger.error('HTTP Request Failed', logData);
+        } else if (res.statusCode >= 400) {
+            logger.warn('HTTP Request Warning', logData);
+        } else {
+            logger.info('HTTP Request Successful', logData);
+        }
+    });
+
+    next();
+});
+
 
 app.use(express.json());
 
@@ -159,10 +214,9 @@ const PORT = process.env.PORT || 3000;
 
 if (require.main === module) {
     app.listen(PORT, '0.0.0.0', () => {
-        console.log(`Server running on port ${PORT}`);
+       logger.info(`Server running on port ${PORT}`);
     });
 }
 
 module.exports = app;
 // Export the app so automated tests can use it
-module.exports = app;
