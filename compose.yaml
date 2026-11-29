@@ -1,0 +1,15 @@
+
+services:
+  app:
+    build: .
+    container_name: employee-management
+    ports:
+      - "3000:3000"
+    volumes:
+      - employee-data:/app/database
+    restart: unless-stopped
+
+volumes:
+  employee-data:
+    external: true
+    name: employee-data

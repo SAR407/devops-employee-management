@@ -1,5 +1,5 @@
 
-name: Employee Management CI
+name: Employee Management CI/CD
 
 on:
   push:
@@ -23,5 +23,27 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run automated tests
+      - name: Run tests
         run: npm test
+
+  build-and-push:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v5
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: sariga133/employee-management:latest
